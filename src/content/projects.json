@@ -1,5 +1,14 @@
 [
   {
+    "slug": "browserpick",
+    "title": "BrowserPick",
+    "description": "Web browsers compared by engine, privacy and features.",
+    "year": 2026,
+    "month": 12,
+    "url": "https://browserpick.com",
+    "category": "directory"
+  },
+  {
     "slug": "slype",
     "title": "Slype",
     "description": "Open source link shortener you can self-host.",
