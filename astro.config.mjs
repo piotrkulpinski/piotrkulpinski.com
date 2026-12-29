@@ -30,12 +30,23 @@ function highseatRoutes() {
   }
 }
 
+/**
+ * The plugin adds `nofollow` to every external link by default. Only referral links need it, and
+ * posts reach those through the kulp.in short domain.
+ *
+ * @param {import("hast").Element} link
+ */
+const externalLinkRel = ({ properties }) =>
+  String(properties.href).startsWith("https://kulp.in/") ? ["sponsored", "nofollow"] : []
+
 // https://astro.build/config
 export default defineConfig({
   compressHTML: true,
   markdown: {
     shikiConfig: { theme: "css-variables" },
-    processor: unified({ rehypePlugins: [[rehypeExternalLinks, { target: "_blank" }]] }),
+    processor: unified({
+      rehypePlugins: [[rehypeExternalLinks, { target: "_blank", rel: externalLinkRel }]],
+    }),
   },
   env: {
     schema: {
